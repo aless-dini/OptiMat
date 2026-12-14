@@ -8,7 +8,7 @@ Ejecutar con:  python -m pytest
 
 import pytest
 
-from calculos import (
+from dominio.calculos import (
     calcular_reposicion,
     calcular_costos,
     verificar_despacho,
@@ -73,7 +73,7 @@ def test_errores_de_dimensiones():
 
 # ---------------- Arreglo de 3 dimensiones, semaforo y grafico ----------------
 
-from calculos import resumir_ventas, calcular_cumplimiento, clasificar_alertas
+from dominio.calculos import resumir_ventas, calcular_cumplimiento, clasificar_alertas
 
 
 def test_resumir_ventas():
@@ -116,7 +116,7 @@ def test_clasificar_alertas_en_los_bordes():
 
 
 def test_grafico_de_alertas(tmp_path):
-    from graficos import graficar_alertas
+    from presentacion.graficos import graficar_alertas
     archivo = tmp_path / "alertas.png"
     graficar_alertas(["A", "B", "C"], [200, 120, 75], ["VERDE", "AMARILLO", "ROJO"], archivo=str(archivo))
     assert archivo.exists() and archivo.stat().st_size > 0
@@ -124,7 +124,7 @@ def test_grafico_de_alertas(tmp_path):
 
 # ---------------- Pedido sugerido al proveedor ----------------
 
-from calculos import calcular_pedido_sugerido
+from dominio.calculos import calcular_pedido_sugerido
 
 
 def test_pedido_sugerido():
